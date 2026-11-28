@@ -1,0 +1,631 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "psb/video-scrub",
+  "title": "Video Scrub (Pro)",
+  "description": "Scroll plays your video forward and back, Apple style, with timed text steps over a pinned scene.",
+  "category": "parallax-sections",
+  "version": "2.5.0",
+  "keywords": [
+    "video",
+    "scrub",
+    "scroll video",
+    "apple",
+    "product",
+    "pinned",
+    "storytelling",
+    "cinematic",
+    "sequence",
+    "parallax"
+  ],
+  "textdomain": "parallax-section",
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "styleSl": {
+      "type": "string",
+      "enum": [
+        "keynote",
+        "odyssey",
+        "atelier",
+        "chroma",
+        "drive"
+      ],
+      "default": "keynote"
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "overlay",
+        "split"
+      ],
+      "default": "overlay"
+    },
+    "splitSide": {
+      "type": "string",
+      "enum": [
+        "left",
+        "right"
+      ],
+      "default": "right"
+    },
+    "contentPos": {
+      "type": "string",
+      "enum": [
+        "center",
+        "bottom-left",
+        "bottom-center",
+        "left",
+        "right"
+      ],
+      "default": "center"
+    },
+    "textAlign": {
+      "type": "string",
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ],
+      "default": "center"
+    },
+    "contentWidth": {
+      "type": "string",
+      "default": "1200px"
+    },
+    "stepWidth": {
+      "type": "object",
+      "default": {
+        "desktop": "820px",
+        "tablet": "640px",
+        "mobile": "100%"
+      }
+    },
+    "frameWidth": {
+      "type": "object",
+      "default": {
+        "desktop": 44,
+        "tablet": 52,
+        "mobile": 100
+      }
+    },
+    "video": {
+      "type": "object",
+      "default": {
+        "url": "https://assets.mixkit.co/videos/63/63-720.mp4",
+        "id": 0,
+        "width": 1280,
+        "height": 720,
+        "size": 0
+      }
+    },
+    "videoMobile": {
+      "type": "object",
+      "default": {
+        "url": "",
+        "id": 0
+      }
+    },
+    "poster": {
+      "type": "object",
+      "default": {
+        "url": "https://assets.mixkit.co/videos/63/63-thumb-720-0.jpg",
+        "id": 0,
+        "alt": ""
+      }
+    },
+    "mediaFit": {
+      "type": "string",
+      "enum": [
+        "cover",
+        "contain"
+      ],
+      "default": "cover"
+    },
+    "focal": {
+      "type": "object",
+      "default": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    "showIntro": {
+      "type": "boolean",
+      "default": true
+    },
+    "intro": {
+      "type": "object",
+      "default": {
+        "eyebrow": "Introducing Vanta GT",
+        "title": "Shaped by light.",
+        "text": "Scroll to see it come alive."
+      }
+    },
+    "introOut": {
+      "type": "number",
+      "default": 10
+    },
+    "steps": {
+      "type": "array",
+      "default": [
+        {
+          "eyebrow": "",
+          "title": "Every line, drawn by the wind.",
+          "text": "",
+          "btnText": "",
+          "btnUrl": "#",
+          "newTab": false,
+          "start": 10,
+          "end": 31,
+          "pos": "inherit",
+          "tone": "inherit"
+        },
+        {
+          "eyebrow": "Paint",
+          "title": "Twelve coats. One impossible red.",
+          "text": "",
+          "btnText": "",
+          "btnUrl": "#",
+          "newTab": false,
+          "start": 31,
+          "end": 53,
+          "pos": "inherit",
+          "tone": "inherit"
+        },
+        {
+          "eyebrow": "Performance",
+          "title": "0–100 in 2.9 seconds.",
+          "text": "",
+          "btnText": "",
+          "btnUrl": "#",
+          "newTab": false,
+          "start": 53,
+          "end": 74,
+          "pos": "inherit",
+          "tone": "inherit"
+        },
+        {
+          "eyebrow": "",
+          "title": "Reserve yours today.",
+          "text": "Deliveries begin spring 2027.",
+          "btnText": "Reserve now",
+          "btnUrl": "#",
+          "newTab": false,
+          "start": 74,
+          "end": 95,
+          "pos": "inherit",
+          "tone": "inherit"
+        }
+      ]
+    },
+    "stepTiming": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "manual"
+      ],
+      "default": "auto"
+    },
+    "holdLast": {
+      "type": "boolean",
+      "default": true
+    },
+    "showNumbers": {
+      "type": "boolean",
+      "default": false
+    },
+    "titleTag": {
+      "type": "string",
+      "enum": [
+        "h2",
+        "h3",
+        "h4",
+        "p"
+      ],
+      "default": "h3"
+    },
+    "scrollLength": {
+      "type": "number",
+      "default": 300
+    },
+    "holdStart": {
+      "type": "number",
+      "default": 4
+    },
+    "holdEnd": {
+      "type": "number",
+      "default": 10
+    },
+    "smoothing": {
+      "type": "number",
+      "default": 75
+    },
+    "trimStart": {
+      "type": "number",
+      "default": 0
+    },
+    "trimEnd": {
+      "type": "number",
+      "default": 0
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "forward",
+        "reverse"
+      ],
+      "default": "forward"
+    },
+    "stepEffect": {
+      "type": "string",
+      "enum": [
+        "blur",
+        "fade-up",
+        "fade",
+        "scale",
+        "wipe"
+      ],
+      "default": "blur"
+    },
+    "stepFade": {
+      "type": "number",
+      "default": 5
+    },
+    "stepRise": {
+      "type": "number",
+      "default": 40
+    },
+    "mediaZoom": {
+      "type": "number",
+      "default": 10
+    },
+    "zoomDir": {
+      "type": "string",
+      "enum": [
+        "out",
+        "in"
+      ],
+      "default": "out"
+    },
+    "letterbox": {
+      "type": "boolean",
+      "default": false
+    },
+    "bigWord": {
+      "type": "string",
+      "default": ""
+    },
+    "bigWordSpeed": {
+      "type": "number",
+      "default": 40
+    },
+    "bigWordBlend": {
+      "type": "string",
+      "enum": [
+        "difference",
+        "overlay",
+        "screen",
+        "normal"
+      ],
+      "default": "difference"
+    },
+    "bigWordStyle": {
+      "type": "string",
+      "enum": [
+        "solid",
+        "outline"
+      ],
+      "default": "solid"
+    },
+    "scrim": {
+      "type": "object",
+      "default": {
+        "type": "gradient",
+        "gradient": "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.38) 62%, rgba(0,0,0,0.78) 100%)"
+      }
+    },
+    "scrimFollow": {
+      "type": "boolean",
+      "default": true
+    },
+    "scrimBoost": {
+      "type": "number",
+      "default": 25
+    },
+    "progress": {
+      "type": "string",
+      "enum": [
+        "line",
+        "none",
+        "chapters"
+      ],
+      "default": "line"
+    },
+    "progressPos": {
+      "type": "string",
+      "enum": [
+        "bottom",
+        "right"
+      ],
+      "default": "bottom"
+    },
+    "counter": {
+      "type": "string",
+      "enum": [
+        "none",
+        "steps",
+        "time",
+        "percent"
+      ],
+      "default": "none"
+    },
+    "scrollHint": {
+      "type": "boolean",
+      "default": true
+    },
+    "scrollHintText": {
+      "type": "string",
+      "default": "Scroll"
+    },
+    "railOnMobile": {
+      "type": "boolean",
+      "default": true
+    },
+    "loadDistance": {
+      "type": "number",
+      "default": 150
+    },
+    "fullLoad": {
+      "type": "boolean",
+      "default": true
+    },
+    "fullLoadMax": {
+      "type": "number",
+      "default": 15
+    },
+    "posterLoading": {
+      "type": "string",
+      "enum": [
+        "eager",
+        "lazy"
+      ],
+      "default": "eager"
+    },
+    "mobileMode": {
+      "type": "string",
+      "enum": [
+        "scrub",
+        "autoplay",
+        "poster"
+      ],
+      "default": "scrub"
+    },
+    "reducedMode": {
+      "type": "string",
+      "enum": [
+        "poster",
+        "video"
+      ],
+      "default": "poster"
+    },
+    "videoDecorative": {
+      "type": "boolean",
+      "default": true
+    },
+    "videoLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "sectionLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "background": {
+      "type": "object",
+      "default": {
+        "type": "solid",
+        "color": "#000000"
+      }
+    },
+    "sectionPadding": {
+      "type": "object",
+      "default": {
+        "desktop": {
+          "top": "72px",
+          "right": "6vw",
+          "bottom": "72px",
+          "left": "6vw"
+        },
+        "tablet": {
+          "top": "56px",
+          "right": "40px",
+          "bottom": "56px",
+          "left": "40px"
+        },
+        "mobile": {
+          "top": "40px",
+          "right": "20px",
+          "bottom": "40px",
+          "left": "20px"
+        }
+      }
+    },
+    "sectionMargin": {
+      "type": "object",
+      "default": {
+        "desktop": {
+          "top": "0px",
+          "bottom": "0px"
+        },
+        "tablet": {
+          "top": "0px",
+          "bottom": "0px"
+        },
+        "mobile": {
+          "top": "0px",
+          "bottom": "0px"
+        }
+      }
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#f5f5f7"
+    },
+    "mutedColor": {
+      "type": "string",
+      "default": "rgba(245,245,247,0.68)"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#ff453a"
+    },
+    "railTrack": {
+      "type": "string",
+      "default": "rgba(255,255,255,0.18)"
+    },
+    "textShadow": {
+      "type": "boolean",
+      "default": false
+    },
+    "eyebrowTypo": {
+      "type": "object",
+      "default": {
+        "fontSize": {
+          "desktop": 14,
+          "tablet": 13,
+          "mobile": 12
+        },
+        "fontWeight": 600,
+        "letterSpace": "0.14em",
+        "textTransform": "uppercase"
+      }
+    },
+    "introTitleTypo": {
+      "type": "object",
+      "default": {
+        "fontSize": {
+          "desktop": 120,
+          "tablet": 84,
+          "mobile": 52
+        },
+        "fontWeight": 700,
+        "lineHeight": "1",
+        "letterSpace": "-0.035em"
+      }
+    },
+    "stepTitleTypo": {
+      "type": "object",
+      "default": {
+        "fontSize": {
+          "desktop": 72,
+          "tablet": 56,
+          "mobile": 38
+        },
+        "fontWeight": 700,
+        "lineHeight": "1.04",
+        "letterSpace": "-0.03em"
+      }
+    },
+    "textTypo": {
+      "type": "object",
+      "default": {
+        "fontSize": {
+          "desktop": 21,
+          "tablet": 19,
+          "mobile": 17
+        },
+        "fontWeight": 400,
+        "lineHeight": "1.5"
+      }
+    },
+    "bigWordTypo": {
+      "type": "object",
+      "default": {
+        "fontSize": {
+          "desktop": "26vw",
+          "tablet": "30vw",
+          "mobile": "38vw"
+        },
+        "fontWeight": 900,
+        "lineHeight": "0.85",
+        "letterSpace": "-0.05em"
+      }
+    },
+    "btnTypo": {
+      "type": "object",
+      "default": {
+        "fontSize": {
+          "desktop": 17,
+          "tablet": 16,
+          "mobile": 16
+        },
+        "fontWeight": 600
+      }
+    },
+    "btnColors": {
+      "type": "object",
+      "default": {
+        "color": "#000000",
+        "bg": "#f5f5f7",
+        "hoverColor": "#000000",
+        "hoverBg": "#ffffff"
+      }
+    },
+    "btnPadding": {
+      "type": "object",
+      "default": {
+        "top": "14px",
+        "right": "26px",
+        "bottom": "14px",
+        "left": "26px"
+      }
+    },
+    "btnRadius": {
+      "type": "string",
+      "default": "999px"
+    },
+    "mediaInset": {
+      "type": "object",
+      "default": {
+        "desktop": "0px",
+        "tablet": "0px",
+        "mobile": "0px"
+      }
+    },
+    "mediaRadius": {
+      "type": "string",
+      "default": "0px"
+    },
+    "frameShadow": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false
+  },
+  "example": {
+    "attributes": {
+      "video": {
+        "url": "",
+        "id": 0,
+        "width": 1280,
+        "height": 720,
+        "size": 0
+      },
+      "scrollLength": 100
+    },
+    "viewportWidth": 1280
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./view.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, parallax scroll, parallax effect, background effect, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 2.4.2
+Stable tag: 2.5.0
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -30,9 +30,26 @@ You can easily create a parallax section with this plugin.
 * Parallax Skills Cloud (Pro) — skill bubbles that drift on a spring field and scatter from the cursor, in five styles.
 * Horizontal Scroll Parallax (Pro) — the section pins while you scroll down and its cards slide sideways, with Showcase, Timeline, Gallery and Story styles, drag, keyboard and navigation.
 * Cinematic Reveal (Pro) — your image or video grows from a card, circle, giant word, shutter strips or a photo collage to full screen as visitors scroll.
+* Video Scrub (Pro) — scroll plays your video forward and back, Apple style, with timed text steps over a pinned scene, in five designed scenes with real footage.
 
 
-**[Demos](https://bblockswp.com/demo/parallax-section/)**
+= Demos =
+
+**Parallax Section block (Free)**
+
+* [Default](https://sectionswp.com/demo/parallax-section/)
+* [Parallax Layers (Free)](https://sectionswp.com/demo/parallax-section-parallax-layers/)
+
+**More blocks**
+
+* [Parallax Tilt Card (Pro)](https://sectionswp.com/demo/parallax-section-parallax-tilt-card/) – [Watch video](https://youtu.be/VJfZNlwhmEk)
+* [Parallax Testimonials (Pro)](https://sectionswp.com/demo/parallax-section-parallax-testimonials/) – [Watch video](https://youtu.be/6G55xMcI4jw)
+* [Parallax CTA (Pro)](https://sectionswp.com/demo/parallax-section-parallax-cta/) – [Watch video](https://youtu.be/JzNxl7eIovM)
+* [Parallax Cube (Pro)](https://sectionswp.com/demo/parallax-section-parallax-cube/) – [Watch video](https://youtu.be/lMvaUL1wZq0)
+* [Parallax Skills Cloud (Pro)](https://sectionswp.com/demo/parallax-section-parallax-skills-cloud/) – [Watch video](https://youtu.be/ZIG7XPQgjpw)
+* [Horizontal Scroll Parallax (Pro)](https://sectionswp.com/demo/parallax-section-horizontal-scroll-parallax/)
+* [Cinematic Reveal (Pro)](https://sectionswp.com/demo/parallax-section-cinematic-reveal/)
+* [Video Scrub (Pro)](https://sectionswp.com/demo/parallax-section-video-scrub/)
 
 
 = How to use =
@@ -66,6 +83,17 @@ You can easily create a parallax section with this plugin.
 [**3D Viewer**](https://bplugins.com/products/3d-viewer/) – Embed 3D models and 3D products with interaction.
 
 [**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) – Show posts and custom posts in different layouts.
+
+
+### Enjoying Parallax Section Block?
+
+Your support helps us improve and bring more useful blocks to the WordPress community!
+
+👥 **[Join Our Facebook Community](https://www.facebook.com/groups/wordpress.gutenberg.block.community)**  
+Connect with other users, share ideas, and get help.
+
+⭐ **[Rate Parallax Section on WordPress.org](https://wordpress.org/support/plugin/parallax-section/reviews/#new-post)**  
+Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 
 == Installation ==
@@ -120,6 +148,15 @@ Please report security bugs found in the source code of the Parallax Section blo
 
 
 == Changelog ==
+
+= 2.5.0 - 28 November 2026 =
+* New Pro block: Video Scrub — the section pins and scrolling plays your video forward and back, Apple style, with text steps timed to moments of the film
+* Five designed scenes with real footage: Keynote, Odyssey (chapters rail), Atelier Split (framed film beside the text), Chroma (giant sliding word) and Night Drive (cinema bars and timecode)
+* Steps: eyebrow, title, text and a button each, auto or manual timing, per-step position and light / dark text, numbers, five step effects
+* Smooth with any video: scrolling forward plays the film at your scroll speed, so even phone or stock clips run fluidly
+* Scroll length, first / last frame hold, smoothing, trim, reverse, video zoom, progress line or chapters rail, counter and scroll hint
+* Fast pages: only the poster loads first; the video loads when the section comes near and is fetched once for smooth reverse scrubbing; Save-Data and slow connections get the poster
+* Phones: scrub, autoplay (with a pause button) or poster only; respects the reduced-motion setting; the text is real HTML on the page for search engines
 
 = 2.4.2 - 16 November 2026 =
 * Added: Black Friday & Cyber Monday (BFCM) campaign banner on the admin dashboard with exclusive Pro deals
@@ -245,6 +282,9 @@ Please report security bugs found in the source code of the Parallax Section blo
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 2.5.0 =
+New Pro block: Video Scrub — scroll plays your video forward and back, Apple style, with timed text steps, in five designed scenes.
 
 = 2.4.2 =
 Adds Black Friday & Cyber Monday (BFCM) promotion banner on the dashboard and quick upgrade action link on the Plugins page.
