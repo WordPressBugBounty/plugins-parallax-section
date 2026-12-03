@@ -10,7 +10,7 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
         const environment     = 'production'; // 'development' or 'production'
         const ENVIRONMENT     = self::environment;
         const DISMISSED_KEY   = 'psb_promo_banner_dismissed_permanent';
-        const EXPIRATION_DATE = '2026-12-05 23:59:59';
+        const EXPIRATION_DATE = '2026-12-07 23:59:59'; // Fallback only: the sale facts live in Deal (includes/Deal.php).
 
         /** Target landing URL */
         const COUPON_URL      = 'https://bplugins.com/products/parallax-section/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026';
@@ -121,6 +121,9 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
          * Check if current date is past December 5, 2026
          */
         private function is_expired(): bool {
+            if ( class_exists( __NAMESPACE__ . '\Deal' ) ) {
+                return ! Deal::isActive();
+            }
             $expiry_timestamp = strtotime( self::EXPIRATION_DATE );
             $current_time     = time();
             return ( $current_time > $expiry_timestamp );
@@ -175,8 +178,8 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
                 return true;
             }
 
-            // 3. Hide for Pro / Premium users
-            if ( function_exists( 'psIsPremium' ) && psIsPremium() ) {
+            // 3. Hide for Pro / Premium users (Deal::isActive() above covers this too)
+            if ( ! class_exists( __NAMESPACE__ . '\Deal' ) && function_exists( 'psIsPremium' ) && psIsPremium() ) {
                 return true;
             }
 
@@ -432,7 +435,10 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
 
             $this->enqueue_styles();
 
-            $coupon_url = esc_url( self::COUPON_URL );
+            // The card opens the in-admin sale page (same tab); the pricing page is the fallback.
+            $has_deal   = class_exists( __NAMESPACE__ . '\Deal' );
+            $coupon_url = esc_url( $has_deal ? Deal::url() : self::COUPON_URL );
+            $off_text   = $has_deal ? Deal::offText() : '45%';
             $icon_url   = esc_url( 'https://ps.w.org/parallax-section/assets/icon-128x128.png' );
             ?>
             <div id="psb-campaign-card">
@@ -448,7 +454,12 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
                     <div class="psb-copy-group">
                         <div class="psb-title-line">
                             <span><?php esc_html_e( 'Upgrade to Parallax Section Pro', 'parallax-section' ); ?></span>
-                            <span class="psb-offer-tag"><?php esc_html_e( 'Save up to 45%', 'parallax-section' ); ?></span>
+                            <span class="psb-offer-tag">
+                                <?php
+                                /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                                echo esc_html( sprintf( __( 'Save %s', 'parallax-section' ), $off_text ) );
+                                ?>
+                            </span>
                         </div>
                         <div class="psb-features-row">
                             <span><strong class="check-icon">✓</strong> <?php esc_html_e( '5 Pro Parallax Section effects', 'parallax-section' ); ?></span>
@@ -458,7 +469,7 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
                     </div>
 
                     <!-- CTA Button -->
-                    <a href="<?php echo $coupon_url; ?>" target="_blank" rel="noopener noreferrer" class="psb-action-link">
+                    <a href="<?php echo $coupon_url; ?>"<?php echo $has_deal ? '' : ' target="_blank" rel="noopener noreferrer"'; ?> class="psb-action-link">
                         <?php esc_html_e( 'Unlock PRO Features →', 'parallax-section' ); ?>
                     </a>
                 </div>

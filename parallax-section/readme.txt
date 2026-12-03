@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, parallax scroll, parallax effect, background effect, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -149,6 +149,10 @@ Please report security bugs found in the source code of the Parallax Section blo
 
 == Changelog ==
 
+= 2.5.1 - 2 December 2026 =
+* New: Black Friday deal page under Parallax Section (free sites only, while the sale runs) with live sale prices, a countdown and checkout with the coupon applied
+* The dashboard offer card and the Plugins-page link now open the deal page; the sale runs until 7 December 2026
+
 = 2.5.0 - 28 November 2026 =
 * New Pro block: Video Scrub — the section pins and scrolling plays your video forward and back, Apple style, with text steps timed to moments of the film
 * Five designed scenes with real footage: Keynote, Odyssey (chapters rail), Atelier Split (framed film beside the text), Chroma (giant sliding word) and Night Drive (cinema bars and timecode)
@@ -282,6 +286,9 @@ Please report security bugs found in the source code of the Parallax Section blo
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 2.5.1 =
+Adds a Black Friday deal page with live sale prices; the offer now runs until 7 December 2026.
 
 = 2.5.0 =
 New Pro block: Video Scrub — scroll plays your video forward and back, Apple style, with timed text steps, in five designed scenes.
