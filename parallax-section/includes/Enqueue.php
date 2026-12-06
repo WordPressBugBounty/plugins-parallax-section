@@ -14,9 +14,9 @@ if ( ! class_exists( 'PSB_Enqueue' ) ) {
 		}
 
 		/**
-		 * Shortcode editor sidebar panels (parallax-section post type): the Pro
-		 * "Section Block" picker on licensed sites, and the Pro showcase for users
-		 * who can manage plugins.
+		 * Shortcode editor sidebar panels (parallax-section post type): the
+		 * "Section Block" picker (the free sections), and the "More in Pro"
+		 * showcase for users who can manage plugins.
 		 */
 		public function enqueuePromo() {
 			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
@@ -26,11 +26,9 @@ if ( ! class_exists( 'PSB_Enqueue' ) ) {
 			if ( ! current_user_can( 'edit_posts' ) ) {
 				return;
 			}
-			// Always shown here. Free sites get the upsell (→ pricing); licensed sites
-			// get a "your Pro blocks" showcase instead (→ the dashboard's blocks page),
-			// since the pricing route doesn't exist for them.
-			$is_pro = function_exists( 'psIsPremium' ) && psIsPremium();
-			if ( ! apply_filters( 'psb_show_pro_promo', true, $is_pro ) ) {
+			// Returning false from this filter hides these panels, as before.
+			// (The second argument, "is Pro", is always false in the free plugin.)
+			if ( ! apply_filters( 'psb_show_pro_promo', true, false ) ) {
 				return;
 			}
 			$dashboard = admin_url( 'edit.php?post_type=' . PSB_PostType::POST_TYPE . '&page=parallax-section-dashboard' );
@@ -42,9 +40,8 @@ if ( ! class_exists( 'PSB_Enqueue' ) ) {
 			wp_add_inline_script(
 				'psb-admin-promo',
 				'window.psbPromo = ' . wp_json_encode( [
-					'isPro'     => (bool) $is_pro,
-					// The showcase / upsell is for people who can buy + install plugins;
-					// the Pro "Section Block" picker is for anyone editing the section.
+					// The showcase is for people who can buy + install plugins;
+					// the "Section Block" picker is for anyone editing the section.
 					'showPromo' => current_user_can( 'activate_plugins' ),
 					'pricing' => esc_url_raw( $dashboard . '#/pricing' ),
 					'blocks'  => esc_url_raw( $dashboard . '#/blocks' ),

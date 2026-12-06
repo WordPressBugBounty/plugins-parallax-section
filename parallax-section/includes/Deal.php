@@ -62,16 +62,13 @@ if ( ! class_exists( __NAMESPACE__ . '\Deal' ) ) {
 		}
 
 		/**
-		 * Whether the sale should be shown: it has not ended and the site is not on Pro.
+		 * Whether the sale should be shown: it has not ended. (On a Pro site Parallax
+		 * Section Pro takes over and this free code does not run.)
 		 *
 		 * @return bool
 		 */
 		public static function isActive() {
-			if ( time() > self::endTime() ) {
-				$active = false;
-			} else {
-				$active = ! ( function_exists( 'ps_fs' ) && ps_fs()->can_use_premium_code() );
-			}
+			$active = time() <= self::endTime();
 
 			/**
 			 * Filter whether the sale (submenu, page, campaign card, plugins-page link) is shown.

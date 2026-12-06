@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 $this_sdk_version = '2.12.0';
 
 if (!class_exists('BPluginsFSLite')) {

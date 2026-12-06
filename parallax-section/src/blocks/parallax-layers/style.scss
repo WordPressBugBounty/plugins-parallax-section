@@ -1,0 +1,86 @@
+// Parallax Layers — shared by the front end and the editor. Every setting
+// arrives as a CSS variable on the wrapper (see utils/style.js / render.php).
+.wp-block-psb-parallax-layers {
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: var(--psb-valign, center);
+	min-height: var(--psb-mh-d, 80vh);
+	padding: var(--psb-pad-d, 80px 24px);
+	color: var(--psb-color, inherit);
+	text-align: var(--psb-talign, center);
+	isolation: isolate;
+
+	&.has-clip {
+		overflow: hidden;
+		overflow: clip;
+	}
+
+	@media (max-width: 1024px) {
+		min-height: var(--psb-mh-t, var(--psb-mh-d, 70vh));
+		padding: var(--psb-pad-t, var(--psb-pad-d, 64px 24px));
+	}
+
+	@media (max-width: 767px) {
+		min-height: var(--psb-mh-m, var(--psb-mh-t, var(--psb-mh-d, 60vh)));
+		padding: var(--psb-pad-m, var(--psb-pad-t, var(--psb-pad-d, 56px 16px)));
+	}
+
+	// Background + overlay sit in their own clipped box, so the moving
+	// background never shows an edge even when "Clip overflow" is off.
+	> .psbLayers__backdrop {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.psbLayers__bg {
+		position: absolute;
+		inset: calc(-1 * var(--psb-bg-over, 0px)) 0;
+		will-change: translate;
+	}
+
+	.psbLayers__overlay {
+		position: absolute;
+		inset: 0;
+		background: var(--psb-overlay, transparent);
+	}
+
+	> .psbLayers__inner {
+		position: relative;
+		z-index: 1;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: var(--psb-max, none);
+		margin-inline: auto;
+		display: flex;
+		flex-direction: column;
+		gap: var(--psb-gap, 20px);
+	}
+
+	.psbLayer {
+		will-change: translate;
+	}
+
+	// Spacing between layers is the "Gap between layers" setting only — as in
+	// the editor (editor.scss). Each layer box keeps its block's margins inside
+	// (a flex item), so theme heading/paragraph margins were added on top of the gap.
+	> .psbLayers__inner > .psbLayer > * {
+		margin-block: 0;
+	}
+
+	// Theme heading/paragraph colours shouldn't fight the section's text colour.
+	&.has-layer-color .psbLayers__inner :is(h1, h2, h3, h4, h5, h6, p, li, blockquote) {
+		color: inherit;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.psbLayers__bg,
+		.psbLayer {
+			will-change: auto;
+		}
+	}
+}

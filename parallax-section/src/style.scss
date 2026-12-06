@@ -1,0 +1,65 @@
+$primaryColor: #4527a4;
+
+// Prefixed: @keyframes names are global, and "fadeIn" is used by themes and
+// animation libraries — whichever loaded last changed the other's animation.
+@keyframes psbFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+// (A global `.dashicons { font-family: … !important }` rule used to sit here; the
+// blocks use no dashicons on the front end, and it forced the rule on every
+// dashicon on the page.)
+
+// Parallax Section
+$scroll-factor: 1;
+
+.wp-block-psb-parallax {
+  a {
+    text-decoration: none;
+  }
+  * {
+    box-sizing: border-box;
+  }
+
+  .psbParallaxImg {
+    width: 100%;
+    height: 1920px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, 0);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .psbParallaxSection {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    z-index: 1;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+
+    * {
+      z-index: 1;
+    }
+
+    p {
+      max-width: 100%;
+    }
+
+    // The one flex item (render.php): blocks inside it keep normal margin
+    // collapsing, so spacing matches the editor.
+    > .psbParallaxSection__content {
+      width: 100%;
+    }
+
+    .block-editor-block-list__layout {
+      > * {
+        max-width: 100%;
+      }
+    }
+  }
+}

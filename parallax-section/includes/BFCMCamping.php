@@ -30,7 +30,8 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
         public function __construct() {
             if ( $this->is_development() ) {
                 add_action( 'init', function() {
-                    if ( get_current_user_id() && isset( $_GET['reset_promo'] ) ) {
+                    // Development hosts only; it just clears the current user's own dismissal.
+                    if ( get_current_user_id() && isset( $_GET['reset_promo'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
                         delete_user_meta( get_current_user_id(), self::DISMISSED_KEY );
                     }
                 } );
@@ -39,6 +40,15 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
             add_action( 'admin_head',                        [ $this, 'enqueue_styles' ] );
             add_action( 'admin_footer',                      [ $this, 'enqueue_scripts' ] );
             add_action( 'wp_ajax_psb_dismiss_promo_banner',  [ $this, 'ajax_dismiss' ] );
+        }
+
+        /**
+         * A sanitised query-string value ('' when absent). Only used to decide
+         * which admin screen this is.
+         */
+        private static function query( string $key ): string {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check.
+            return isset( $_GET[ $key ] ) ? sanitize_key( wp_unslash( $_GET[ $key ] ) ) : '';
         }
 
         /**
@@ -53,7 +63,7 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
          * The "Help & Demo" dashboard page is handled directly by Menu.php::renderDashboardPage().
          */
         public function render_admin_notices(): void {
-            if ( isset( $_GET['page'] ) && 'parallax-section-dashboard' === $_GET['page'] ) {
+            if ( 'parallax-section-dashboard' === self::query( 'page' ) ) {
                 return;
             }
             $this->render();
@@ -84,18 +94,19 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
             }
 
             // 2. Check for "All Parallax Sections" list table
-            if ( isset( $_GET['post_type'] ) && 'parallax-section' === $_GET['post_type'] && ! isset( $_GET['page'] ) ) {
+            if ( 'parallax-section' === self::query( 'post_type' ) && '' === self::query( 'page' ) ) {
                 return true;
             }
 
             // 3. Check for "Help & Demo"
-            if ( isset( $_GET['page'] ) && 'parallax-section-dashboard' === $_GET['page'] ) {
+            if ( 'parallax-section-dashboard' === self::query( 'page' ) ) {
                 return true;
             }
 
             // 4. Check for Freemius "Account"
-            if ( isset( $_GET['page'] ) && strpos( $_GET['page'], 'account' ) !== false ) {
-                if ( ( isset( $_GET['post_type'] ) && 'parallax-section' === $_GET['post_type'] ) || strpos( $_GET['page'], 'parallax-section' ) !== false ) {
+            $page = self::query( 'page' );
+            if ( false !== strpos( $page, 'account' ) ) {
+                if ( 'parallax-section' === self::query( 'post_type' ) || false !== strpos( $page, 'parallax-section' ) ) {
                     return true;
                 }
             }
@@ -146,10 +157,6 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
                 return false;
             }
 
-            if ( isset( $_GET['reset_promo'] ) ) {
-                delete_user_meta( get_current_user_id(), self::DISMISSED_KEY );
-                return false;
-            }
             return (bool) get_user_meta( get_current_user_id(), self::DISMISSED_KEY, true );
         }
 
@@ -157,6 +164,11 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
          * Determine if the banner should be omitted
          */
         private function should_skip(): bool {
+            // Only administrators, who can buy Pro, see the sale banner.
+            if ( ! current_user_can( 'manage_options' ) ) {
+                return true;
+            }
+
             // Must be one of the target screens (All Parallax Sections, Help & Demo, Account)
             if ( ! $this->is_target_screen() ) {
                 return true;
@@ -178,10 +190,6 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
                 return true;
             }
 
-            // 3. Hide for Pro / Premium users (Deal::isActive() above covers this too)
-            if ( ! class_exists( __NAMESPACE__ . '\Deal' ) && function_exists( 'psIsPremium' ) && psIsPremium() ) {
-                return true;
-            }
 
             return false;
         }
@@ -437,15 +445,15 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
 
             // The card opens the in-admin sale page (same tab); the pricing page is the fallback.
             $has_deal   = class_exists( __NAMESPACE__ . '\Deal' );
-            $coupon_url = esc_url( $has_deal ? Deal::url() : self::COUPON_URL );
+            $coupon_url = $has_deal ? Deal::url() : self::COUPON_URL;
             $off_text   = $has_deal ? Deal::offText() : '45%';
-            $icon_url   = esc_url( 'https://ps.w.org/parallax-section/assets/icon-128x128.png' );
+            $icon_url   = PSB_DIR_URL . 'public/images/icon-128x128.png'; // Bundled: no remote image.
             ?>
             <div id="psb-campaign-card">
 
                 <!-- Left Brand Ribbon Block -->
                 <div class="psb-side-brand">
-                    <img src="<?php echo $icon_url; ?>" alt="Parallax Section" />
+                    <img src="<?php echo esc_url( $icon_url ); ?>" alt="Parallax Section" />
                     <span class="psb-side-title">Parallax Section</span>
                 </div>
 
@@ -469,7 +477,7 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
                     </div>
 
                     <!-- CTA Button -->
-                    <a href="<?php echo $coupon_url; ?>"<?php echo $has_deal ? '' : ' target="_blank" rel="noopener noreferrer"'; ?> class="psb-action-link">
+                    <a href="<?php echo esc_url( $coupon_url ); ?>"<?php echo $has_deal ? '' : ' target="_blank" rel="noopener noreferrer"'; ?> class="psb-action-link">
                         <?php esc_html_e( 'Unlock PRO Features →', 'parallax-section' ); ?>
                     </a>
                 </div>
@@ -494,6 +502,10 @@ if ( ! class_exists( __NAMESPACE__ . '\PSB_PromoBanner' ) ) {
 
         public function ajax_dismiss(): void {
             check_ajax_referer( 'psb_dismiss_promo', 'nonce' );
+            // Only administrators see the banner (should_skip()), so only they can dismiss it.
+            if ( ! current_user_can( 'manage_options' ) ) {
+                wp_send_json_error( null, 403 );
+            }
             // In production, permanently dismiss for this user across all pages
             if ( ! $this->is_development() ) {
                 update_user_meta( get_current_user_id(), self::DISMISSED_KEY, 1 );

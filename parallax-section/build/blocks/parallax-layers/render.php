@@ -35,7 +35,7 @@ if ( ! function_exists( 'psb_layers_css_val' ) ) {
 		if ( 'gradient' === $type ) {
 			return 'background-image:' . psb_layers_css_val( $bg['gradient'] ?? '' ) . ';';
 		}
-		$url = $bg['image']['url'] ?? '';
+		$url = \PSB\GetCSS::bgUrl( $bg['image']['url'] ?? '' ); // Bundled default image, see GetCSS::bgUrl().
 		if ( 'image' === $type && $url ) {
 			$css  = 'background-image:url("' . esc_url( $url ) . '");';
 			$css .= 'background-position:' . psb_layers_css_val( $bg['position'] ?? 'center center' ) . ';';

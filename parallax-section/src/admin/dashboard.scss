@@ -1,0 +1,35 @@
+:root {
+	--bpl-dashboard-primary-color: #0B81EE;
+	--bpl-dashboard-primary-color-rgb: 11, 129, 238;
+	--bpl-dashboard-secondary-color: #005fcd;
+	--bpl-dashboard-secondary-color-rgb: 140, 116, 253;
+	--bpl-dashboard-title-color: #070127;
+	--bpl-dashboard-title-color-rgb: 7, 1, 39;
+	--bpl-dashboard-content-color: #1b2e4b;
+	--bpl-dashboard-content-color-rgb: 27, 46, 75;
+}
+
+@import '../../../bpl-tools/Admin/style.scss';
+// Welcome banner: the how-to illustration is 3:2 like the banner box, so it is
+// never cropped; drop the photo-darkening gradient the box lays over images.
+#psbDashboard .bPlDashboardWelcomeOverview .banner {
+	background: transparent;
+
+	&::before {
+		display: none;
+	}
+}
+// Blocks page: the "In Parallax Section Pro" list under the free blocks
+// (src/admin/Components/Blocks.js). Information only, no switches.
+.psbProBlocksPage {
+	margin-top: 24px;
+
+	.psbProBlocksNote {
+		margin: 4px 0 16px;
+		color: #50575e;
+	}
+
+	.psbProBlocksCta {
+		margin-top: 16px;
+	}
+}

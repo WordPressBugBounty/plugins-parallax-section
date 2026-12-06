@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 class FS_Lite
 {
     protected const FS_VERSION = '2.12.0';

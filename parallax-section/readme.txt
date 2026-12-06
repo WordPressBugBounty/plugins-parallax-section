@@ -1,13 +1,12 @@
 === Parallax Section Block – Add Parallax Scrolling Effects to Sections ===
 Contributors: bplugins, abuhayat, sojibislam9878
-Donate link: https://www.buymeacoffee.com/abuhayat
-Tags: block, parallax scroll, parallax effect, background effect, Gutenberg block
+Tags: parallax, scroll effect, background, section, animation
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 2.5.1
+Stable tag: 2.6.0
 Requires PHP: 7.1
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 
 Add Parallax scrolling effects in any section of your website. 
@@ -22,7 +21,13 @@ You can easily create a parallax section with this plugin.
 * It does not require much technical knowledge to use
 * It is lightweight because it relies on JavaScript
 * Smooth motion — every effect glides toward the scroll position instead of jumping (on by default).
-* Parallax Layers (Free) — put any blocks inside and each one moves at its own depth as you scroll, with per-layer speed, direction and fade.
+* Parallax Layers — put any blocks inside and each one moves at its own depth as you scroll, with per-layer speed, direction and fade.
+* Shortcode — build a section once and show it anywhere with its shortcode, for example `[parallax_section id=12]`.
+
+= Parallax Section Pro =
+
+Parallax Section Pro is a separate plugin, sold at [bplugins.com](https://bplugins.com/products/parallax-section/). Nothing in this free plugin is locked: it works fully on its own. Pro is a bigger version that replaces it and keeps everything you made with it. It adds these blocks, plus more parallax themes (Blur, Sticky, Particle, Leaf and Scroll Zoom):
+
 * Parallax Tilt Card (Pro) — cards that tilt toward the pointer and drift on scroll, with image parallax and a glare sheen, in four styles.
 * Parallax Testimonials (Pro) — a 3D coverflow, stacked, spotlight or minimal testimonial carousel with autoplay and swipe.
 * Parallax CTA (Pro) — a conversion band with a magnetic button, animated aurora and converging orbs, in four styles.
@@ -40,7 +45,7 @@ You can easily create a parallax section with this plugin.
 * [Default](https://sectionswp.com/demo/parallax-section/)
 * [Parallax Layers (Free)](https://sectionswp.com/demo/parallax-section-parallax-layers/)
 
-**More blocks**
+**In Parallax Section Pro (a separate plugin)**
 
 * [Parallax Tilt Card (Pro)](https://sectionswp.com/demo/parallax-section-parallax-tilt-card/) – [Watch video](https://youtu.be/VJfZNlwhmEk)
 * [Parallax Testimonials (Pro)](https://sectionswp.com/demo/parallax-section-parallax-testimonials/) – [Watch video](https://youtu.be/6G55xMcI4jw)
@@ -54,7 +59,7 @@ You can easily create a parallax section with this plugin.
 
 = How to use =
 - First, install the Parallax Section plugin
-- Add the Parallax Section block from the block category called "Widgets" in the Gutenberg editor.
+- Add the Parallax Section block from the block category called "Parallax Sections" in the block editor.
 - You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
@@ -98,10 +103,10 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 == Installation ==
 
-= From Gutenberg Editor: =
-1. Go to the WordPress Block/Gutenberg Editor
-2. Search For **Parallax Section**
-3. Click on the **Parallax Section** block to add the block
+= From your WordPress dashboard: =
+1. Go to **Plugins > Add New** and search for **Parallax Section**
+2. Click **Install Now**, then **Activate**
+3. In the block editor, add the **Parallax Section** block
 
 = Download and Upload: =
 1. Download the **Parallax Section** plugin (*.zip file*)
@@ -118,7 +123,7 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 = Is Parallax Section free? =
 
-Yes, Parallax Section is a free Gutenberg block plugin.
+Yes. Everything in this plugin is free, with no locked settings. More blocks and themes come with Parallax Section Pro, a separate plugin.
 
 = Does it work with any WordPress theme? =
 
@@ -141,6 +146,51 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 Please report security bugs found in the source code of the Parallax Section block – Parallax scrolling effects in section. plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fc6a7-396f-420f-a049-09ff1c112b7f). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 
+== Source code ==
+
+The JavaScript and CSS in the plugin's `build` folder are compiled. The human-readable source is included in the plugin itself, in the `src` folder, together with the build files `package.json`, `package-lock.json`, `webpack.config.js` and `build-tools`.
+
+Some editor controls and dashboard components come from bpl-tools, our shared open-source library: https://github.com/bPlugins/bpl-tools (this release was built from commit 4f63ee38fec0034621560829b70966cdf3fb2592).
+
+To build the plugin yourself (Node.js 18 or newer):
+
+1. Put the `parallax-section` folder and bpl-tools side by side in the same folder, for example `wp-content/plugins`:
+   `git clone https://github.com/bPlugins/bpl-tools.git`
+   `git -C bpl-tools checkout 4f63ee38fec0034621560829b70966cdf3fb2592`
+2. In the `parallax-section` folder, run `npm ci` and then `npm run build`.
+
+The build is written to the `build` folder. bpl-tools needs no install of its own; it uses the packages installed in `parallax-section`.
+
+
+== External services ==
+
+The blocks load nothing from other servers on your site's front end, and their default background image is included in the plugin. A few admin screens connect to the services below, and only when you open those screens or click the buttons described.
+
+= bPlugins product API (api.bplugins.com) =
+
+Shows the current Pro plans, prices and features on the plugin's Pricing, Feature Comparison and sale pages in the dashboard. The request is sent when an administrator opens one of those pages. It sends only the product ID; like any web request, it also reveals your server's or browser's IP address.
+Run by bPlugins: [Terms of service](https://bplugins.com/terms-of-service/), [Privacy policy](https://bplugins.com/privacy-policy/).
+
+= Usage data opt-in (api.bplugins.com and Freemius) =
+
+After activation the plugin asks whether you want to share usage data. Nothing is sent unless you opt in. If you do, it sends your name and email address, the site name and URL, the admin URL, the WordPress, PHP and plugin versions, and whether you allow marketing emails. It also sends a short notice when the plugin is activated, deactivated or deleted. The data goes to bPlugins (api.bplugins.com) and to Freemius, the service bPlugins uses to manage licences and updates.
+[bPlugins terms](https://bplugins.com/terms-of-service/), [bPlugins privacy policy](https://bplugins.com/privacy-policy/), [Freemius terms](https://freemius.com/terms/), [Freemius privacy policy](https://freemius.com/privacy/).
+
+= Freemius checkout (checkout.freemius.com) =
+
+Used to buy Parallax Section Pro. The checkout opens only when an administrator clicks a Buy button on the Pricing or sale page. It receives the product ID, the plan and licence count chosen, and any coupon. The details you then enter (name, email, payment) go to Freemius, which processes the payment.
+[Freemius terms](https://freemius.com/terms/), [Freemius privacy policy](https://freemius.com/privacy/).
+
+= WordPress.org plugin directory (api.wordpress.org) =
+
+The "Our Plugins" page in the dashboard lists other bPlugins plugins from WordPress.org. The request is sent when an administrator opens that page and asks only for plugins by the author "bplugins".
+[WordPress.org privacy policy](https://wordpress.org/about/privacy/).
+
+= Demos and videos (sectionswp.com, YouTube) =
+
+The dashboard and the shortcode editor have "Live demo" and "Watch video" links. They are plain links that open in a new tab; nothing is loaded from these sites until you click one.
+
+
 == Screenshots ==
 
 1. Parallax Section
@@ -148,6 +198,14 @@ Please report security bugs found in the source code of the Parallax Section blo
 
 
 == Changelog ==
+
+= 2.6.0 - 6 December 2026 =
+* Parallax Section Pro is now a separate plugin; this free plugin holds only the free blocks. Saved content keeps working, and with Pro active everything works as before
+* A section saved with a Pro theme now shows as a normal parallax section on free sites, instead of an "Upgrade now" popup for visitors
+* The default background image now ships with the plugin (no image is loaded from another site)
+* Security: block settings are cleaned before they go into the page's CSS
+* Fix: background images whose file name has spaces or brackets now show
+* New "Source code" and "External services" sections in the readme
 
 = 2.5.1 - 2 December 2026 =
 * New: Black Friday deal page under Parallax Section (free sites only, while the sale runs) with live sale prices, a countdown and checkout with the coupon applied
@@ -287,6 +345,9 @@ Please report security bugs found in the source code of the Parallax Section blo
 
 == Upgrade Notice ==
 
+= 2.6.0 =
+Pro is now a separate plugin (saved content keeps working), no more "Upgrade now" popup for visitors, a bundled default image and security fixes.
+
 = 2.5.1 =
 Adds a Black Friday deal page with live sale prices; the offer now runs until 7 December 2026.
 
@@ -297,7 +358,7 @@ New Pro block: Video Scrub — scroll plays your video forward and back, Apple s
 Adds Black Friday & Cyber Monday (BFCM) promotion banner on the dashboard and quick upgrade action link on the Plugins page.
 
 = 2.4.1 =
-Fixes the Particle and Leaf effects losing their text on long pages or with more than one Particle section on a page, Parallax Cube autoplay stopping while visitors scroll with the mouse over the page, and the Testimonials Coverflow front card ignoring the card background. Parallax Section now keeps icons inside it, matches the editor on the live page and respects "reduce motion".
+Bug fixes: Parallax Section now keeps icons inside it, matches the editor on the live page and respects "reduce motion".
 
 = 2.4.0 =
 New Pro block: Cinematic Reveal — media that grows to full screen as you scroll, in five styles. Plus a pinning fix for themes that hide overflow.

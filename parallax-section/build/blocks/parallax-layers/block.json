@@ -83,7 +83,7 @@
         "color": "#0b1020",
         "gradient": "linear-gradient(135deg, #0f172a, #312e81)",
         "image": {
-          "url": "https://templates.bplugins.com/wp-content/uploads/2026/09/parallax-section-default.jpg"
+          "url": "psb-default-background"
         },
         "position": "center center",
         "size": "cover",

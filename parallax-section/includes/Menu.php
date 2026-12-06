@@ -3,16 +3,12 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 class Menu {
-	public $isUserPremium;
-
 	public function __construct() {
 		add_action( 'admin_menu', [ $this, 'adminMenu' ] );
-		// Freemius (fresh Pro install, license not yet activated) empties this CPT's
-		// submenu at priority 999999999, which makes WordPress deny the dashboard —
-		// the very page that holds license activation. Put it back afterwards.
+		// The Freemius SDK can empty this CPT's submenu at priority 999999999,
+		// which makes WordPress deny the dashboard. Put it back afterwards.
 		add_action( 'admin_menu', [ $this, 'restoreDashboardMenu' ], PHP_INT_MAX );
 		add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
-		$this->isUserPremium = psIsPremium();
 	}
 
 	public function adminMenu() {
@@ -65,9 +61,6 @@ class Menu {
 			id='psbDashboard'
 			data-info='<?php echo esc_attr( wp_json_encode( [
 				'version' => PSB_VERSION,
-				'isPremium' => psIsPremium(),
-				'hasPro' => PARALLAX_HAS_PRO,
-				'licenseActiveNonce' => wp_create_nonce('bplLicenseActive'),
 				'nonce' => wp_create_nonce( 'psbCreatePage' ),
 				'adminUrl' => admin_url(),
 				'pluginUrl' => PSB_DIR_URL,

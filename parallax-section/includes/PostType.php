@@ -17,7 +17,6 @@ if ( ! class_exists( 'PSB_PostType' ) ) {
 
 		public function __construct() {
 			add_action( 'init', [ $this, 'registerPostType' ] );
-			add_filter( 'block_editor_settings_all', [ $this, 'lockTemplate' ], 10, 2 );
 		}
 
 		public function registerPostType() {
@@ -41,27 +40,16 @@ if ( ! class_exists( 'PSB_PostType' ) ) {
 				'has_archive'         => false,
 				'rewrite'             => false,
 				'menu_icon'           => 'dashicons-images-alt2',
-				'menu_position'       => 25,
 				'supports'            => [ 'title', 'editor', 'custom-fields' ],
 				'template'            => [ [ 'psb/parallax' ] ],
-				'template_lock'       => 'all',
+				// Exactly one section block: 'insert' means no blocks can be added
+				// or removed at the root, but the "Section Block" picker
+				// (src/admin/promo/SectionPicker.js) may swap the one block for
+				// another section. 'all' would flag a swapped block as "doesn't
+				// match the template". Container sections set their own
+				// InnerBlocks lock, so their content stays editable.
+				'template_lock'       => 'insert',
 			] );
-		}
-
-		/**
-		 * Keep this CPT to exactly one section block: 'insert' — no blocks can be
-		 * added or removed at the root, but the "Section Block" picker
-		 * (src/admin/promo/SectionPicker.js) may swap the one block for another
-		 * section (free: Parallax Section / Parallax Layers; Pro: every section).
-		 * 'all' would make WordPress flag a swapped block as "doesn't match the
-		 * template"; 'insert' skips that check. Container sections set their own
-		 * InnerBlocks lock, so their content stays editable.
-		 */
-		public function lockTemplate( $settings, $context ) {
-			if ( ! empty( $context->post ) && self::POST_TYPE === $context->post->post_type ) {
-				$settings['templateLock'] = 'insert';
-			}
-			return $settings;
 		}
 	}
 }

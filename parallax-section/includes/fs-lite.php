@@ -14,6 +14,8 @@ if ( ! function_exists( 'ps_fs' ) ) {
               '__FILE__'            =>  PSB_DIR_PATH .'plugin.php',
               'type'                => 'plugin',
               'public_key'          => 'pk_b230abfa498765ac9fd6a75cdfde2',
+              // The opt-in screen shows this bundled icon (no image from ps.w.org).
+              'icon'                => PSB_DIR_URL . 'public/images/icon-128x128.png',
               'is_premium'          => false,
               'premium_suffix'      => 'Pro',
               'has_premium_version' => true,
